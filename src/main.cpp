@@ -501,8 +501,12 @@ static uint32_t suppressHoldUntil = 0;
 // cutting power mid-countdown if the button stays held. The auto-shutdown bit
 // is deliberately left alone, so a hung firmware can still be switched off.
 static void extendHardwarePowerOffDelay() {
+#if defined(CONFIG_IDF_TARGET_ESP32)
+  // AXP192 only exists on the StickC PLUS (plain ESP32). Other boards, e.g. the
+  // ESP32-S3 StickS3, use a different power IC and keep their own timing.
   uint8_t reg = M5.Power.Axp192.readRegister8(0x36);
   M5.Power.Axp192.writeRegister8(0x36, (uint8_t)(reg | 0x03));
+#endif
 }
 
 static void paintShutdownFrame(int remaining, float frac) {

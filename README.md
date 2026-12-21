@@ -71,13 +71,21 @@ This is the **PLUS**, not the PLUS2: 4MB flash, AXP192 power chip, 135x240
 screen. The PLUS2 would need a different board definition and drops the AXP192,
 so the shutdown countdown's register poke would not apply.
 
+It also runs on the **M5Stack StickS3** (ESP32-S3, 8MB flash, same 135x240 screen
+and button layout) via a second PlatformIO environment. The StickS3 has no
+separate power button hold: its side power button is handled by the power chip,
+so **double-click it to power off**, a single click resets, and a ~2s hold enters
+download mode. The firmware's "hold power for the shutdown countdown" gesture
+therefore does not apply there; idle auto-off still does.
+
 ## Build and flash
 
 Install [PlatformIO Core](https://platformio.org/install/cli), then:
 
     git clone https://github.com/F86Pilot/m5stickc-plus-presenter
     cd m5stickc-plus-presenter
-    pio run -t upload
+    pio run -t upload                 # StickC PLUS
+    pio run -e m5stick-s3 -t upload   # StickS3
 
 That is also the whole edit-and-flash loop: change `src/main.cpp`, run it again,
 about 30 seconds. To watch the device's log:
